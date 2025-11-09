@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bring the Light Back 🌅</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(to top, #1a093a, #3b1f5f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: background 2s ease;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .beam {
+    position: absolute;
+    bottom: 200px;
+    width: 6px;
+    height: 180px;
+    background: linear-gradient(to top, rgba(255,255,150,0.9), transparent);
+    border-radius: 50%;
+    transform-origin: bottom center;
+    opacity: 0;
+    transition: opacity 1.2s, transform 1.5s ease;
+  }
+
+  .poem {
+    color: white;
+    font-size: 1.4em;
+    opacity: 0;
+    transition: opacity 1s;
+    text-shadow: 0 0 8px rgba(255,255,255,0.8);
+    margin-bottom: 80px;
+    text-align: center;
+  }
+
+  .sun {
+    position: absolute;
+    bottom: -150px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, #ffdd66, #ff9900);
+    border-radius: 50%;
+    box-shadow: 0 0 60px 30px rgba(255, 200, 0, 0.6);
+    transition: bottom 3s ease, box-shadow 2s ease;
+    z-index: -1;
+  }
+
+  #birthdayText {
+    position: absolute;
+    bottom: 380px;
+    color: #fff6b5;
+    font-size: 2.6em;
+    font-weight: bold;
+    text-shadow: 0 0 15px gold, 0 0 25px #fff;
+    opacity: 0;
+    letter-spacing: 3px;
+    text-align: center;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: sparkle 2s infinite ease-in-out;
+  }
+
+  @keyframes sparkle {
+    0%,100% { transform: scale(0.5); opacity: 0.6; }
+    50% { transform: scale(1.4); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poem" id="poem"></div>
+<div class="sun" id="sun"></div>
+<div id="birthdayText"></div>
+
+<script>
+const poems = [
+  "Even the night listens when I think of you 🌙",
+  "You’re my dawn after darkness 🌅",
+  "You bring warmth to my world ☀️"
+];
+
+let clickCount = 0;
+const poemEl = document.getElementById('poem');
+const sun = document.getElementById('sun');
+const body = document.body;
+const birthdayText = document.getElementById('birthdayText');
+
+// Create sunbeams radiating around sun
+const beams = [];
+for (let i = 0; i < 12; i++) {
+  const beam = document.createElement('div');
+  beam.classList.add('beam');
+  beam.style.left = '50%';
+  beam.style.transform = `translateX(-50%) rotate(${i * 30}deg) scaleY(0)`;
+  body.appendChild(beam);
+  beams.push(beam);
+}
+
+// Handle click events
+body.addEventListener('click', () => {
+  if (clickCount < 3) {
+    poemEl.textContent = poems[clickCount];
+    poemEl.style.opacity = 1;
+
+    // Activate a pair of beams symmetrically
+    const leftBeam = beams[clickCount];
+    const rightBeam = beams[beams.length - clickCount - 1];
+    [leftBeam, rightBeam].forEach(b => {
+      if (b) {
+        b.style.opacity = 1;
+        b.style.transform = b.style.transform.replace('scaleY(0)', 'scaleY(1)');
+      }
+    });
+
+    clickCount++;
+
+    if (clickCount === 3) {
+      setTimeout(startSunrise, 1000);
+    }
+  }
+});
+
+function startSunrise() {
+  // Fade out poem
+  poemEl.style.opacity = 0;
+
+  // Background transition
+  body.style.background = "linear-gradient(to top, #ffb366, #ffe699, #fff5e1)";
+  
+  // Raise the sun
+  sun.style.bottom = "100px";
+  sun.style.boxShadow = "0 0 100px 50px rgba(255, 230, 100, 0.9)";
+  
+  // Sparkles around sun
+  for (let i = 0; i < 30; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    sparkle.style.left = 50 + Math.random() * window.innerWidth - 100 + 'px';
+    sparkle.style.top = 50 + Math.random() * window.innerHeight / 2 + 'px';
+    sparkle.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(sparkle);
+  }
+
+  // Reveal message
+  setTimeout(() => revealMessage("Advance Happy Birthday Sree 💖"), 2500);
+}
+
+function revealMessage(msg) {
+  let i = 0;
+  const interval = setInterval(() => {
+    birthdayText.style.opacity = 1;
+    birthdayText.textContent = msg.slice(0, i++);
+    if (i > msg.length) clearInterval(interval);
+  }, 120);
+}
+</script>
+
+</body>
+</html>
